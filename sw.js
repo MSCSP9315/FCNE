@@ -23,6 +23,8 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET') return;
   const u=new URL(e.request.url);
+  // Separate EC tournament app: never cache it as the training app shell.
+  if(u.pathname.startsWith('/FCNE/ec-turnier/')) return;
 
   if(e.request.mode==='navigate'){
     e.respondWith(
